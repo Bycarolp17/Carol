@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6xi6nqbn43ss"]
+
+[ext_resource type="PackedScene" uid="uid://cks3o7pa4ahq" path="res://estities/player.tscn" id="1_80nbo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80nbo"]
+size = Vector2(224.03125, 52.25)
+
+[node name="Game" type="Node2D"]
+position = Vector2(0, -1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-84, 65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(170, 44)
+shape = SubResource("RectangleShape2D_80nbo")
+debug_color = Color(0, 0.6515895, 0.013452545, 0.41960785)
+
+[node name="Player" parent="StaticBody2D/CollisionShape2D" instance=ExtResource("1_80nbo")]
+position = Vector2(-74, -98)
